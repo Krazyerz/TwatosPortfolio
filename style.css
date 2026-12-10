@@ -1,0 +1,64 @@
+:root{--bg:#000000;--fg:#FFFFFF;--dim:#A3A3A3;--line:#444444;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+a{color:var(--fg)}
+a:hover{background:var(--fg);color:var(--bg)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+h1,h2{font-family:'Archivo Black',Impact,sans-serif;font-weight:400;margin:0}
+h2{font-size:40px;margin-bottom:8px}
+.dim{color:var(--dim)}
+.btn{display:inline-block;padding:14px 24px;border:2px solid var(--fg);font-weight:700;text-decoration:none}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.btn.solid:hover{background:var(--bg);color:var(--fg)}
+
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-top:24px;padding-bottom:24px}
+.logo{font-weight:700;font-size:18px;text-decoration:none}
+nav{display:flex;gap:24px;flex-wrap:wrap;font-size:15px}
+nav a{text-decoration:none}
+.strip{background:var(--fg);color:var(--bg);padding:12px 32px;text-align:center;font-size:15px;font-weight:700}
+
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:72px;padding-bottom:80px}
+.hero-copy{flex:1 1 480px;display:flex;flex-direction:column;gap:28px}
+.hero h1{font-size:clamp(44px,8vw,100px);line-height:.95;letter-spacing:-.02em}
+.hero p{margin:0;font-size:17px;line-height:1.65;color:var(--dim);max-width:520px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+
+.term{flex:1 1 380px;min-width:0;border:2px solid var(--fg)}
+.term-bar{border-bottom:2px solid var(--fg);padding:8px 16px;font-size:13px;color:var(--dim)}
+.term-body{padding:16px;font-size:14px;line-height:1.7;height:340px;overflow-y:auto;cursor:text}
+#out{margin:0;font:inherit;white-space:pre-wrap;word-break:break-word}
+.prompt{display:flex;gap:8px;align-items:center}
+.prompt input{flex:1;min-width:0;background:transparent;border:0;color:var(--fg);font:inherit;caret-color:var(--fg);padding:4px 0}
+.prompt input:focus-visible{outline:none}
+.term:focus-within{outline:2px solid var(--fg);outline-offset:3px}
+.sr{position:absolute;left:-9999px}
+
+section.block{padding-top:16px;padding-bottom:80px}
+.list{border-top:2px solid var(--fg);margin-top:32px}
+.row{display:flex;flex-wrap:wrap;gap:20px 32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:2px solid var(--fg)}
+.row .name{flex:1 1 220px;font-weight:700;font-size:20px}
+.row .desc{flex:2 1 300px;display:flex;flex-direction:column;gap:14px}
+.row .res{flex:1 1 200px;font-weight:700}
+.row .links{flex:0 0 auto;display:flex;gap:20px}
+.tag{display:inline-block;margin-top:6px;border:1px solid var(--fg);padding:0 8px;font-size:13px;font-weight:400}
+pre.code{margin:0;padding:12px 14px;border:1px solid var(--line);font:inherit;font-size:13px;color:var(--dim);overflow-x:auto}
+
+.person{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+.person:last-child{border-bottom:2px solid var(--fg)}
+.photo{flex:0 0 auto;width:64px;height:64px;border:1px solid var(--fg);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--dim)}
+.who{flex:1 1 220px}
+.who b{display:block;font-size:20px}
+
+.contact{background:var(--fg);color:var(--bg)}
+.contact .wrap{padding-top:72px;padding-bottom:72px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.contact h2{font-size:clamp(34px,5vw,56px);line-height:1;max-width:760px;margin:0}
+.contact p{margin:0}
+.contact a{color:var(--bg)}
+.contact .btn{background:var(--bg);color:var(--fg);border-color:var(--bg)}
+.contact .btn:hover{background:var(--fg);color:var(--bg)}
+.contact :focus-visible{outline-color:var(--bg)}
+footer .wrap{padding-top:24px;padding-bottom:40px;font-size:14px;color:var(--dim)}
