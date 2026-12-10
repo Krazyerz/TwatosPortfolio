@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Twatosphere</title>
 <meta name="description" content="Portfolio site for Twatosphere, a small programming team that builds deliberately dumb projects like a gambling site.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Twatosphere">
+<meta property="og:description" content="A small programming team that builds dumb stuff on purpose. Like a gambling site where the house always wins.">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Twatosphere logo: a white outlined letter T on a black background">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 (function () {
   try {
@@ -33,7 +45,8 @@
       <a href="#projects">projects/</a>
       <a href="#team">team/</a>
       <a href="#contact">contact</a>
-      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to light mode">mode: dark</button>
+      <button type="button" id="theme-toggle" class="theme-toggle">mode: dark</button>
+      <script>document.getElementById('theme-toggle').textContent = 'mode: ' + document.documentElement.dataset.theme;</script>
     </nav>
   </div>
 </header>
@@ -58,7 +71,7 @@
         <span>bash: ~/twatosphere (type help)</span>
       </div>
       <div class="term-body" id="body">
-        <pre id="out" aria-live="polite">$ whoami
+        <pre id="out" aria-live="polite" aria-atomic="false" aria-relevant="additions">$ whoami
 twatosphere
 
 $ ls projects/
@@ -134,7 +147,7 @@ a3f9c1e fix: make it lose more
           </svg>
         </div>
         <div class="who">
-          <b class="member-name" tabindex="0" data-scramble="KrazyPaan" aria-label="KrazyPaan">KrazyPaan</b>
+          <b class="member-name"><span class="scramble" data-scramble="KrazyPaan" aria-hidden="true">KrazyPaan</span><span class="sr-only">KrazyPaan</span></b>
           <span class="dim role">Chief Vibes Officer</span>
         </div>
         <div class="stat"><span class="stat-label">bugs introduced:</span> <span class="stat-val">19</span></div>
@@ -153,7 +166,7 @@ a3f9c1e fix: make it lose more
           </svg>
         </div>
         <div class="who">
-          <b class="member-name" tabindex="0" data-scramble="Cevvy" aria-label="Cevvy">Cevvy</b>
+          <b class="member-name"><span class="scramble" data-scramble="Cevvy" aria-hidden="true">Cevvy</span><span class="sr-only">Cevvy</span></b>
           <span class="dim role">Head of Questionable Ideas</span>
         </div>
         <div class="stat"><span class="stat-label">commits reverted:</span> <span class="stat-val">—</span></div>
@@ -170,7 +183,7 @@ a3f9c1e fix: make it lose more
           </svg>
         </div>
         <div class="who">
-          <b class="member-name" tabindex="0" data-scramble="RedbowD" aria-label="RedbowD">RedbowD</b>
+          <b class="member-name"><span class="scramble" data-scramble="RedbowD" aria-hidden="true">RedbowD</span><span class="sr-only">RedbowD</span></b>
           <span class="dim role">VP of Deploying on Fridays</span>
         </div>
         <div class="stat"><span class="stat-label">coffees consumed:</span> <span class="stat-val">—</span></div>
@@ -189,7 +202,7 @@ a3f9c1e fix: make it lose more
           </svg>
         </div>
         <div class="who">
-          <b class="member-name" tabindex="0" data-scramble="Adam Potato" aria-label="Adam Potato">Adam Potato</b>
+          <b class="member-name"><span class="scramble" data-scramble="Adam Potato" aria-hidden="true">Adam Potato</span><span class="sr-only">Adam Potato</span></b>
           <span class="dim role">Random mfs</span>
         </div>
         <div class="stat"><span class="stat-label">potatoes eaten:</span> <span class="stat-val">—</span></div>
@@ -205,7 +218,7 @@ a3f9c1e fix: make it lose more
           </svg>
         </div>
         <div class="who">
-          <b class="member-name" tabindex="0" data-scramble="Feiko" aria-label="Feiko">Feiko</b>
+          <b class="member-name"><span class="scramble" data-scramble="Feiko" aria-hidden="true">Feiko</span><span class="sr-only">Feiko</span></b>
           <span class="dim role">Mr Money</span>
         </div>
         <div class="stat"><span class="stat-label">money corrupted:</span> <span class="stat-val">—</span></div>
@@ -215,9 +228,17 @@ a3f9c1e fix: make it lose more
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <h2>Want to build something dumb with us?</h2>
+      <h2>Want us to build something dumb?</h2>
       <p>No form. Just email us.</p>
-      <a class="btn" href="mailto:twatosterminal@gmail.com">Email twatosterminal@gmail.com</a>
+      <div class="contact-actions">
+        <a class="btn" id="mail-btn" href="mailto:twatosterminal@gmail.com?subject=Build%20something%20dumb">Email twatosterminal@gmail.com</a>
+        <button type="button" class="btn ghost" id="copy-mail">Copy address</button>
+        <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <ul class="socials" aria-label="Social media">
+        <li><a href="https://www.youtube.com/@twatossphere" target="_blank" rel="noopener noreferrer">YouTube <span class="handle">@twatossphere</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.tiktok.com/@twatosterminal" target="_blank" rel="noopener noreferrer">TikTok <span class="handle">@twatosterminal</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
     </div>
   </section>
 </main>

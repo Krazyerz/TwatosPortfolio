@@ -1,2 +1,2 @@
 # TwatosPortfolio
-A stupid portofolio website for a stupid team
+A stupid portfolio website for a stupid team
