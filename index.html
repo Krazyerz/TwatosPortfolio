@@ -1,52 +1,68 @@
 <!doctype html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Twatosphere</title>
-    <meta name="claude:search"
-        content="Portfolio site for Twatosphere, a small programming team that builds deliberately dumb projects like a gambling site. Black-and-white terminal style with a working fake command line, a repo-style project list and a team page. Similar to a developer portfolio or a GitHub README.">
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twatosphere</title>
+<meta name="description" content="Portfolio site for Twatosphere, a small programming team that builds deliberately dumb projects like a gambling site.">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('twatos-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.dataset.theme = saved;
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <header>
-        <div class="wrap">
-            <a class="logo" href="#top">~/twatospheres</a>
-            <nav aria-label="Main">
-                <a href="#projects">projects/</a>
-                <a href="#team">team/</a>
-                <a href="#contact">contact</a>
-            </nav>
-        </div>
-    </header>
+<a class="skip-link" href="#top">Skip to main content</a>
 
-    <div class="strip">Trusted by 0 Fortune 500 companies, 0 lawyers and 0 regulators.</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">~/twatosphere</a>
+    <nav aria-label="Main">
+      <a href="#projects">projects/</a>
+      <a href="#team">team/</a>
+      <a href="#contact">contact</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to light mode">mode: dark</button>
+    </nav>
+  </div>
+</header>
 
-    <main id="top">
-        <section class="wrap hero">
-            <div class="hero-copy">
-                <h1>We build dumb stuff on purpose.</h1>
-                <p>Twatosphere is a small programming team. We make things nobody asked for, like a gambling website.
-                    Here’s everything so far.</p>
-                <div class="actions">
-                    <a class="btn solid" href="#projects">See the projects</a>
-                    <a class="btn" href="#team">Meet the team</a>
-                </div>
-            </div>
+<div class="strip">Trusted by 0 Fortune 500 companies, 0 lawyers and 0 regulators.</div>
 
-            <div class="term" id="term">
-                <div class="term-bar">bash: ~/twatosphere (type help)</div>
-                <div class="term-body" id="body">
-                    <pre id="out">$ whoami
+<main id="top">
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <div class="file-crumb"><span>twatosphere/index.html</span><span class="dim">UTF-8</span></div>
+      <h1 id="hero-title" data-typewriter="We build dumb stuff on purpose." aria-label="We build dumb stuff on purpose.">We build dumb stuff on purpose.</h1>
+      <p class="lead">Twatosphere is a small programming team. We make things nobody asked for, like a gambling website. Here’s everything so far.</p>
+      <div class="actions">
+        <a class="btn solid" href="#projects">See the projects</a>
+        <a class="btn" href="#team">Meet the team</a>
+      </div>
+    </div>
+
+    <div class="term" id="term">
+      <div class="term-bar">
+        <span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>bash: ~/twatosphere (type help)</span>
+      </div>
+      <div class="term-body" id="body">
+        <pre id="out" aria-live="polite">$ whoami
 twatosphere
 
 $ ls projects/
-[gambling-site]/  [project]/  [project]/
+gambling-site/  project-02/  project-03/
 
 $ cat winnings.txt
 $0.00
@@ -54,87 +70,162 @@ $0.00
 $ git log --oneline -1
 a3f9c1e fix: make it lose more
 </pre>
-                    <form class="prompt" id="form" autocomplete="off">
-                        <label class="sr" for="cmd">Command</label>
-                        <span aria-hidden="true">$</span>
-                        <input id="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off">
-                    </form>
-                </div>
-            </div>
-        </section>
+        <form class="prompt" id="form" autocomplete="off">
+          <label class="sr-only" for="cmd">Command</label>
+          <span class="prompt-sigil" aria-hidden="true">$</span>
+          <input id="cmd" name="cmd" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="type help…">
+        </form>
+      </div>
+    </div>
+  </section>
 
-        <section class="wrap block" id="projects">
-            <h2>projects/</h2>
-            <p class="dim" style="margin:0">Newest first. Quality varies.</p>
-            <div class="list">
+  <section class="wrap block" id="projects">
+    <div class="sec-head">
+      <h2>projects/</h2>
+      <p class="dim">Newest first. Quality varies.</p>
+    </div>
+    <div class="list project-list">
+      <article class="row">
+        <div class="gutter" aria-hidden="true">01</div>
+        <div class="name"><span>gambling-site/</span><span class="tag tag-live">live</span></div>
+        <div class="desc">
+          <p>A working gambling site. The money is fake and the house always wins.</p>
+          <pre class="code">if (player.wins) { player.wins = false; }</pre>
+        </div>
+        <div class="res">99.9% of players lost everything.</div>
+        <div class="links"><a href="#term" aria-label="Try gambling-site demo in terminal">demo</a><a href="#contact" aria-label="Request gambling-site source">source</a></div>
+      </article>
 
-                <div class="row">
-                    <div class="name">[gambling-site]/<br><span class="tag">live</span></div>
-                    <div class="desc">
-                        <div>A working gambling site. The money is fake and the house always wins.</div>
-                        <pre class="code">if (player.wins) { player.wins = false; }</pre>
-                    </div>
-                    <div class="res">99.9% of players lost everything.</div>
-                    <div class="links"><a href="#" style="font-weight:700">demo</a><a href="#">source</a></div>
-                </div>
+      <article class="row">
+        <div class="gutter" aria-hidden="true">02</div>
+        <div class="name"><span>project-02/</span><span class="tag tag-wip">wip</span></div>
+        <div class="desc">
+          <p>Currently stuck in a branch nobody wants to rebase. Coming whenever we stop breaking prod.</p>
+        </div>
+        <div class="res">0 users harmed so far.</div>
+        <div class="links"><span class="dim">in progress</span></div>
+      </article>
 
-                <div class="row">
-                    <div class="name">[project-name]/</div>
-                    <div class="desc">[One plain sentence on what it does and why it shouldn’t exist.]</div>
-                    <div class="res">[Something funny that happened.]</div>
-                    <div class="links"><a href="#" style="font-weight:700">demo</a><a href="#">source</a></div>
-                </div>
+      <article class="row">
+        <div class="gutter" aria-hidden="true">03</div>
+        <div class="name"><span>project-03/</span><span class="tag tag-wip">wip</span></div>
+        <div class="desc">
+          <p>Reserved for whatever terrible idea wins the next Friday night call.</p>
+        </div>
+        <div class="res">Still in the whiteboard phase.</div>
+        <div class="links"><span class="dim">in progress</span></div>
+      </article>
+    </div>
+  </section>
 
-                <div class="row">
-                    <div class="name">[project-name]/</div>
-                    <div class="desc">[One plain sentence on what it does and why it shouldn’t exist.]</div>
-                    <div class="res">[Something funny that happened.]</div>
-                    <div class="links"><a href="#" style="font-weight:700">demo</a><a href="#">source</a></div>
-                </div>
+  <section class="wrap block" id="team">
+    <div class="sec-head">
+      <h2>git blame</h2>
+      <p class="dim">Everyone who has pushed to main.</p>
+    </div>
+    <div class="list team-list">
+      <article class="person">
+        <div class="gutter" aria-hidden="true">01</div>
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="56" height="56" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M4 14H14V4M50 4V14H60M4 50H14V60M50 60V50H60" stroke="currentColor" stroke-width="1.5"/>
+            <text x="32" y="38" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">KP</text>
+          </svg>
+        </div>
+        <div class="who">
+          <b class="member-name" tabindex="0" data-scramble="KrazyPaan" aria-label="KrazyPaan">KrazyPaan</b>
+          <span class="dim role">Chief Vibes Officer</span>
+        </div>
+        <div class="stat"><span class="stat-label">bugs introduced:</span> <span class="stat-val">19</span></div>
+      </article>
 
-            </div>
-        </section>
+      <article class="person">
+        <div class="gutter" aria-hidden="true">02</div>
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="56" height="56" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="32" y1="4" x2="32" y2="12" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="32" y1="52" x2="32" y2="60" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="4" y1="32" x2="12" y2="32" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="52" y1="32" x2="60" y2="32" stroke="currentColor" stroke-width="1.5"/>
+            <text x="32" y="38" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">CV</text>
+          </svg>
+        </div>
+        <div class="who">
+          <b class="member-name" tabindex="0" data-scramble="Cevvy" aria-label="Cevvy">Cevvy</b>
+          <span class="dim role">Head of Questionable Ideas</span>
+        </div>
+        <div class="stat"><span class="stat-label">commits reverted:</span> <span class="stat-val">—</span></div>
+      </article>
 
-        <section class="wrap block" id="team">
-            <h2>git blame</h2>
-            <p class="dim" style="margin:0">Everyone who has pushed to main.</p>
-            <div class="list">
+      <article class="person">
+        <div class="gutter" aria-hidden="true">03</div>
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="56" height="56" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M4 16L16 4M48 60L60 48" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="10" y="10" width="44" height="44" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="32" y="38" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">RD</text>
+          </svg>
+        </div>
+        <div class="who">
+          <b class="member-name" tabindex="0" data-scramble="RedbowD" aria-label="RedbowD">RedbowD</b>
+          <span class="dim role">VP of Deploying on Fridays</span>
+        </div>
+        <div class="stat"><span class="stat-label">coffees consumed:</span> <span class="stat-val">—</span></div>
+      </article>
 
-                <div class="person">
-                    <div class="photo">photo</div>
-                    <div class="who"><b>[MEMBER NAME]</b><span class="dim">Chief Vibes Officer</span></div>
-                    <div>bugs introduced: [N]</div>
-                </div>
+      <article class="person">
+        <div class="gutter" aria-hidden="true">04</div>
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="56" height="56" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="11" cy="11" r="2" fill="currentColor"/>
+            <circle cx="53" cy="11" r="2" fill="currentColor"/>
+            <circle cx="11" cy="53" r="2" fill="currentColor"/>
+            <circle cx="53" cy="53" r="2" fill="currentColor"/>
+            <text x="32" y="38" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">AP</text>
+          </svg>
+        </div>
+        <div class="who">
+          <b class="member-name" tabindex="0" data-scramble="Adam Potato" aria-label="Adam Potato">Adam Potato</b>
+          <span class="dim role">Random mfs</span>
+        </div>
+        <div class="stat"><span class="stat-label">potatoes eaten:</span> <span class="stat-val">—</span></div>
+      </article>
 
-                <div class="person">
-                    <div class="photo">photo</div>
-                    <div class="who"><b>[MEMBER NAME]</b><span class="dim">Head of Questionable Ideas</span></div>
-                    <div>commits reverted: [N]</div>
-                </div>
+      <article class="person">
+        <div class="gutter" aria-hidden="true">05</div>
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="56" height="56" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 12H22M12 12V22M52 52H42M52 52V42" stroke="currentColor" stroke-width="1.5"/>
+            <text x="32" y="38" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">FK</text>
+          </svg>
+        </div>
+        <div class="who">
+          <b class="member-name" tabindex="0" data-scramble="Feiko" aria-label="Feiko">Feiko</b>
+          <span class="dim role">Mr Money</span>
+        </div>
+        <div class="stat"><span class="stat-label">money corrupted:</span> <span class="stat-val">—</span></div>
+      </article>
+    </div>
+  </section>
 
-                <div class="person">
-                    <div class="photo">photo</div>
-                    <div class="who"><b>[MEMBER NAME]</b><span class="dim">VP of Deploying on Fridays</span></div>
-                    <div>coffees consumed: [N]</div>
-                </div>
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Want to build something dumb with us?</h2>
+      <p>No form. Just email us.</p>
+      <a class="btn" href="mailto:twatosterminal@gmail.com">Email twatosterminal@gmail.com</a>
+    </div>
+  </section>
+</main>
 
-            </div>
-        </section>
+<footer>
+  <div class="wrap footer-inner">Twatosphere. Please don’t bet real money on anything here. Exit code 0.</div>
+</footer>
 
-        <section class="contact" id="contact">
-            <div class="wrap">
-                <h2>Want to build something dumb with us?</h2>
-                <p>No form. Just email us.</p>
-                <a class="btn" href="mailto:you@example.com">Email [YOUR EMAIL]</a>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="wrap">Twatosphere. Please don’t bet real money on anything here. Exit code 0.</div>
-    </footer>
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
-
 </html>
