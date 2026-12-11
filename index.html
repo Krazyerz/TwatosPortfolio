@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>
 (function () {
+  document.documentElement.className += ' js';
   try {
     var saved = localStorage.getItem('twatos-theme');
     if (saved === 'light' || saved === 'dark') {
@@ -34,26 +35,26 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="page-top">
 
 <a class="skip-link" href="#top">Skip to main content</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="logo" href="#top">~/twatosphere</a>
+    <a class="logo" href="#page-top">~/twatosphere</a>
     <nav aria-label="Main">
-      <a href="#projects">projects/</a>
-      <a href="#team">team/</a>
-      <a href="#contact">contact</a>
-      <button type="button" id="theme-toggle" class="theme-toggle">mode: dark</button>
-      <script>document.getElementById('theme-toggle').textContent = 'mode: ' + document.documentElement.dataset.theme;</script>
+      <a href="#projects">/projects</a>
+      <a href="#team">/team</a>
+      <a href="#contact">/contact</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" hidden>mode: dark</button>
+      <script>(function () { var b = document.getElementById('theme-toggle'); b.textContent = 'mode: ' + document.documentElement.dataset.theme; b.hidden = false; })();</script>
     </nav>
   </div>
 </header>
 
-<div class="strip">Trusted by 0 Fortune 500 companies, 0 lawyers and 0 regulators.</div>
-
 <main id="top">
+  <div class="strip">Trusted by 0 Fortune 500 companies, 0 lawyers and 0 regulators.</div>
+
   <section class="wrap hero">
     <div class="hero-copy">
       <div class="file-crumb"><span>twatosphere/index.html</span><span class="dim">UTF-8</span></div>
@@ -75,7 +76,7 @@
 twatosphere
 
 $ ls projects/
-gambling-site/  project-02/  project-03/
+twatos-tools/  hope-sphere/  project-03/
 
 $ cat winnings.txt
 $0.00
@@ -97,29 +98,30 @@ a3f9c1e fix: make it lose more
       <h2>projects/</h2>
       <p class="dim">Newest first. Quality varies.</p>
     </div>
-    <div class="list project-list">
-      <article class="row">
+    <ul class="list project-list" role="list">
+      <li class="row">
         <div class="gutter" aria-hidden="true">01</div>
-        <div class="name"><span>gambling-site/</span><span class="tag tag-live">live</span></div>
+        <div class="name"><span>twatos-tools/</span><span class="tag tag-live">live</span></div>
         <div class="desc">
-          <p>A working gambling site. The money is fake and the house always wins.</p>
-          <pre class="code">if (player.wins) { player.wins = false; }</pre>
+          <p>A heap of small, slightly silly tools. Pick one, use it, forget we existed.</p>
+          <pre class="code">use(tool); forget(us);</pre>
         </div>
-        <div class="res">99.9% of players lost everything.</div>
-        <div class="links"><a href="#term" aria-label="Try gambling-site demo in terminal">demo</a><a href="#contact" aria-label="Request gambling-site source">source</a></div>
-      </article>
+        <div class="res">Tools used: 1.<br>Tools remembered: 0.</div>
+        <div class="links"><a href="https://ryyydevlog.github.io/Twatosphere-tool/" target="_blank" rel="noopener noreferrer">demo<span class="sr-only"> of Twatos Tools (opens in a new tab)</span></a></div>
+      </li>
 
-      <article class="row">
+      <li class="row">
         <div class="gutter" aria-hidden="true">02</div>
-        <div class="name"><span>project-02/</span><span class="tag tag-wip">wip</span></div>
+        <div class="name"><span>hope-sphere/</span><span class="tag tag-wip">wip</span></div>
         <div class="desc">
-          <p>Currently stuck in a branch nobody wants to rebase. Coming whenever we stop breaking prod.</p>
+          <p>Even dumb people can give you hope. Write a few kind words to a stranger and send them around the globe. Not finished, and still an offline mockup.</p>
+          <pre class="code">if (someoneDumb) { hope += 1; }</pre>
         </div>
-        <div class="res">0 users harmed so far.</div>
-        <div class="links"><span class="dim">in progress</span></div>
-      </article>
+        <div class="res">hope loaded: 64%<span class="hope-bar" style="--p: 64%" aria-hidden="true"></span></div>
+        <div class="links"><a href="https://krazyerz.github.io/hope-sphere/" target="_blank" rel="noopener noreferrer">demo<span class="sr-only"> of hope-sphere (opens in a new tab)</span></a></div>
+      </li>
 
-      <article class="row">
+      <li class="row">
         <div class="gutter" aria-hidden="true">03</div>
         <div class="name"><span>project-03/</span><span class="tag tag-wip">wip</span></div>
         <div class="desc">
@@ -127,8 +129,8 @@ a3f9c1e fix: make it lose more
         </div>
         <div class="res">Still in the whiteboard phase.</div>
         <div class="links"><span class="dim">in progress</span></div>
-      </article>
-    </div>
+      </li>
+    </ul>
   </section>
 
   <section class="wrap block" id="team">
@@ -136,8 +138,8 @@ a3f9c1e fix: make it lose more
       <h2>git blame</h2>
       <p class="dim">Everyone who has pushed to main.</p>
     </div>
-    <div class="list team-list">
-      <article class="person">
+    <ul class="list team-list" role="list">
+      <li class="person">
         <div class="gutter" aria-hidden="true">01</div>
         <div class="avatar" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -151,9 +153,9 @@ a3f9c1e fix: make it lose more
           <span class="dim role">Krazy enough to recruit random mfs.</span>
         </div>
         <div class="stat"><span class="stat-label">bugs introduced:</span> <span class="stat-val">19</span></div>
-      </article>
+      </li>
 
-      <article class="person">
+      <li class="person">
         <div class="gutter" aria-hidden="true">02</div>
         <div class="avatar" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -170,9 +172,9 @@ a3f9c1e fix: make it lose more
           <span class="dim role">Irrational Programmer</span>
         </div>
         <div class="stat"><span class="stat-label">commits reverted:</span> <span class="stat-val">78</span></div>
-      </article>
+      </li>
 
-      <article class="person">
+      <li class="person">
         <div class="gutter" aria-hidden="true">03</div>
         <div class="avatar" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -187,9 +189,9 @@ a3f9c1e fix: make it lose more
           <span class="dim role">Wild anime foxgirl</span>
         </div>
         <div class="stat"><span class="stat-label">berry consumed:</span> <span class="stat-val">16K</span></div>
-      </article>
+      </li>
 
-      <article class="person">
+      <li class="person">
         <div class="gutter" aria-hidden="true">04</div>
         <div class="avatar" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -206,9 +208,9 @@ a3f9c1e fix: make it lose more
           <span class="dim role">A human(?)</span>
         </div>
         <div class="stat"><span class="stat-label">potatoes eaten:</span> <span class="stat-val">7723</span></div>
-      </article>
+      </li>
 
-      <article class="person">
+      <li class="person">
         <div class="gutter" aria-hidden="true">05</div>
         <div class="avatar" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -222,20 +224,21 @@ a3f9c1e fix: make it lose more
           <span class="dim role">selfish? are you sell fish?</span>
         </div>
         <div class="stat"><span class="stat-label">money corrupted:</span> <span class="stat-val">19M</span></div>
-      </article>
-    </div>
+      </li>
+    </ul>
   </section>
 
   <section class="contact" id="contact">
     <div class="wrap">
       <h2>Want us to build something dumb?</h2>
-      <p>No form. Just email us.</p>
+      <p>No form. Email us what you want built, your budget and your deadline at twatosterminal@gmail.com.</p>
       <div class="contact-actions">
-        <a class="btn" id="mail-btn" href="mailto:twatosterminal@gmail.com?subject=Build%20something%20dumb">Email twatosterminal@gmail.com</a>
+        <a class="btn" id="mail-btn" href="mailto:twatosterminal@gmail.com?subject=Commission%20request%3A%20build%20something%20dumb">Request a commission</a>
         <button type="button" class="btn ghost" id="copy-mail">Copy address</button>
+        <a class="mail-alt" id="mail-alt" href="mailto:twatosterminal@gmail.com?subject=Commission%20request%3A%20build%20something%20dumb" hidden>Use your own mail app</a>
         <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
       </div>
-      <ul class="socials" aria-label="Social media">
+      <ul class="socials" role="list" aria-label="Social media">
         <li><a href="https://www.youtube.com/@twatossphere" target="_blank" rel="noopener noreferrer">YouTube <span class="handle">@twatossphere</span><span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.tiktok.com/@twatosterminal" target="_blank" rel="noopener noreferrer">TikTok <span class="handle">@twatosterminal</span><span class="sr-only"> (opens in a new tab)</span></a></li>
       </ul>

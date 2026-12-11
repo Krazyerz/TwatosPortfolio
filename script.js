@@ -40,6 +40,7 @@
     // The visible text is the accessible name, so state is announced once
     // and the name always matches what sighted users see (WCAG 2.5.3).
     themeToggleBtn.textContent = 'mode: ' + theme;
+    themeToggleBtn.hidden = false;
   }
 
   function applyTheme(theme, persist) {
@@ -66,6 +67,22 @@
     themeToggleBtn.addEventListener('click', function () {
       toggleTheme();
     });
+  }
+
+  /* ==========================================================================
+   * Sticky header height -> scroll offset (the header wraps on narrow screens)
+   * ========================================================================== */
+  var siteHeader = document.querySelector('.site-header');
+
+  function syncHeaderHeight() {
+    if (!siteHeader) return;
+    document.documentElement.style.setProperty('--header-h', siteHeader.offsetHeight + 'px');
+  }
+
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight);
+  if ('ResizeObserver' in window && siteHeader) {
+    new ResizeObserver(syncHeaderHeight).observe(siteHeader);
   }
 
   /* ==========================================================================
@@ -176,6 +193,7 @@
 
       if (prefersReducedMotion() || !target) {
         el.textContent = target;
+        el.classList.add('is-ready');
         return;
       }
 
@@ -191,12 +209,14 @@
       el.textContent = '';
       el.appendChild(textNode);
       el.appendChild(cursor);
+      el.classList.add('is-ready');
 
       function tick() {
         if (currentRun !== runId) return;
         if (index >= steps.length) {
           textNode.nodeValue = target;
           timerId = null;
+          cursor.classList.add('blink');
           return;
         }
 
@@ -208,6 +228,7 @@
           timerId = window.setTimeout(tick, step.delay);
         } else {
           timerId = null;
+          cursor.classList.add('blink');
         }
       }
 
@@ -389,14 +410,30 @@
   }
 
   /* ==========================================================================
-   * Contact: open Gmail compose, copy address
+   * Contact: commission request (Gmail compose on desktop), copy address
    * ========================================================================== */
   var MAIL_TO = 'twatosterminal@gmail.com';
-  var MAIL_SUBJECT = 'Build something dumb together';
+  var MAIL_SUBJECT = 'Commission request: build something dumb';
+  var MAIL_BODY =
+    'Hi Twatosphere,\n\n' +
+    'I would like to commission something dumb.\n\n' +
+    'What should we build:\n' +
+    'Budget:\n' +
+    'Deadline:\n';
   var mailBtn = document.getElementById('mail-btn');
+  var mailAlt = document.getElementById('mail-alt');
   var copyBtn = document.getElementById('copy-mail');
   var copyStatus = document.getElementById('copy-status');
   var statusTimer = null;
+
+  var mailtoUrl =
+    'mailto:' + MAIL_TO +
+    '?subject=' + encodeURIComponent(MAIL_SUBJECT) +
+    '&body=' + encodeURIComponent(MAIL_BODY.replace(/\n/g, '\r\n'));
+  var gmailUrl =
+    'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(MAIL_TO) +
+    '&su=' + encodeURIComponent(MAIL_SUBJECT) +
+    '&body=' + encodeURIComponent(MAIL_BODY);
 
   function showCopyStatus(message) {
     if (!copyStatus) return;
@@ -408,11 +445,8 @@
     }, 3000);
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
-    // Fallback for http:// and file:// previews, where the Clipboard API is unavailable.
+  // Works on http:// and file:// previews, and when the Clipboard API is refused.
+  function legacyCopy(text) {
     return new Promise(function (resolve, reject) {
       var ta = document.createElement('textarea');
       ta.value = text;
@@ -434,23 +468,35 @@
     });
   }
 
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return legacyCopy(text);
+  }
+
   if (mailBtn) {
-    // Desktop: open Gmail's compose window with the address and subject filled in.
-    // Touch devices and no-JS keep the plain mailto: link, which opens the Gmail
-    // app or whichever mail app the phone uses.
+    mailBtn.href = mailtoUrl;
+    // Desktop: open Gmail's compose window with the commission template filled in.
+    // Touch devices and no-JS keep mailto:, which opens the phone's mail app.
+    // "Use your own mail app" below is the escape hatch for Outlook / Apple Mail users.
     mailBtn.addEventListener('click', function (e) {
       if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
       e.preventDefault();
-      var url =
-        'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(MAIL_TO) +
-        '&su=' + encodeURIComponent(MAIL_SUBJECT);
-      var win = window.open(url, '_blank');
+      var win = window.open(gmailUrl, '_blank');
       if (win) {
         win.opener = null;
       } else {
-        window.location.href = mailBtn.href; // popup blocked: fall back to mailto:
+        window.location.href = mailtoUrl; // popup blocked: fall back to mailto:
       }
     });
+  }
+
+  if (mailAlt) {
+    mailAlt.href = mailtoUrl;
+    mailAlt.hidden = false;
   }
 
   if (copyBtn) {
@@ -491,12 +537,14 @@
       'replay',
       'socials',
       'contact',
+      'tools',
+      'hope',
       'gamble',
       'sudo',
       'clear'
     ];
 
-    var LS_OUTPUT = 'gambling-site/  project-02/  project-03/';
+    var LS_OUTPUT = 'twatos-tools/  hope-sphere/  project-03/';
     var LOG_LATEST = 'a3f9c1e fix: make it lose more';
     var LOG_ALL =
       LOG_LATEST + '\n' +
@@ -519,6 +567,8 @@
         'youtube  https://www.youtube.com/@twatossphere\n' +
         'tiktok   https://www.tiktok.com/@twatosterminal',
       'contact': MAIL_TO,
+      'tools': 'pick one, use it, forget we existed: ' + 'https://ryyydevlog.github.io/Twatosphere-tool/',
+      'hope': 'hope: 64% loaded. even dumb people can give you hope: ' + 'https://krazyerz.github.io/hope-sphere/',
       'sudo': 'nice try.'
     };
 
@@ -540,8 +590,27 @@
     // Append a new text node per line instead of rewriting out.textContent.
     // Rewriting replaces the whole node, which makes the aria-live region
     // re-announce the entire transcript on every command.
-    function println(text) {
-      out.appendChild(document.createTextNode(text + '\n'));
+    var URL_PATTERN = /(https?:\/\/[^\s]+)/;
+
+    // One <span> per line keeps the 200-line cap simple. With allowLinks, URLs in
+    // our own command output become real links (never for text the visitor typed).
+    function println(text, allowLinks) {
+      var line = document.createElement('span');
+      var parts = allowLinks ? (text + '\n').split(URL_PATTERN) : [text + '\n'];
+      for (var i = 0; i < parts.length; i += 1) {
+        if (!parts[i]) continue;
+        if (allowLinks && i % 2 === 1) {
+          var a = document.createElement('a');
+          a.href = parts[i];
+          a.textContent = parts[i];
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          line.appendChild(a);
+        } else {
+          line.appendChild(document.createTextNode(parts[i]));
+        }
+      }
+      out.appendChild(line);
       while (out.childNodes.length > MAX_OUTPUT_NODES) {
         out.removeChild(out.firstChild);
       }
@@ -597,7 +666,7 @@
       } else if (cmd === 'sudo' || cmd.indexOf('sudo ') === 0) {
         println(cmds.sudo);
       } else if (Object.prototype.hasOwnProperty.call(cmds, cmd)) {
-        println(cmds[cmd]);
+        println(cmds[cmd], true);
       } else {
         println('command not found: ' + raw + '. Try help.');
       }
@@ -634,6 +703,16 @@
           }
         }
       }
+    });
+
+    // "demo" links: prefill the command; focus it too unless that would pop up a phone keyboard.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-demo]'), function (link) {
+      link.addEventListener('click', function () {
+        if (!input.value) input.value = link.getAttribute('data-demo');
+        var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        // Fragment navigation clears focus, so focus once it has finished.
+        if (!coarse) window.setTimeout(function () { input.focus({ preventScroll: true }); }, 0);
+      });
     });
 
     body.addEventListener('click', function () {
