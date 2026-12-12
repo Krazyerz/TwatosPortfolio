@@ -86,6 +86,49 @@
   }
 
   /* ==========================================================================
+   * Nav: mark the section currently in view (aria-current)
+   * ========================================================================== */
+  var spyTargets = Array.prototype.slice
+    .call(document.querySelectorAll('.site-header nav a[href^="#"]'))
+    .map(function (a) {
+      return { link: a, section: document.getElementById(a.getAttribute('href').slice(1)) };
+    })
+    .filter(function (t) {
+      return t.section;
+    });
+  var spyQueued = false;
+
+  function updateNavSpy() {
+    spyQueued = false;
+    var current = null;
+    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom && spyTargets.length) {
+      current = spyTargets[spyTargets.length - 1];
+    } else {
+      var line = window.innerHeight * 0.35;
+      spyTargets.forEach(function (t) {
+        if (t.section.getBoundingClientRect().top <= line) current = t;
+      });
+    }
+    spyTargets.forEach(function (t) {
+      if (t === current) t.link.setAttribute('aria-current', 'true');
+      else t.link.removeAttribute('aria-current');
+    });
+  }
+
+  function queueNavSpy() {
+    if (spyQueued) return;
+    spyQueued = true;
+    window.requestAnimationFrame(updateNavSpy);
+  }
+
+  if (spyTargets.length) {
+    window.addEventListener('scroll', queueNavSpy, { passive: true });
+    window.addEventListener('resize', queueNavSpy);
+    updateNavSpy();
+  }
+
+  /* ==========================================================================
    * Hero Title Random-Cadence Typewriter
    * ========================================================================== */
   var heroEl =
@@ -594,8 +637,9 @@
 
     // One <span> per line keeps the 200-line cap simple. With allowLinks, URLs in
     // our own command output become real links (never for text the visitor typed).
-    function println(text, allowLinks) {
+    function println(text, allowLinks, isCommand) {
       var line = document.createElement('span');
+      if (isCommand) line.className = 'cmd';
       var parts = allowLinks ? (text + '\n').split(URL_PATTERN) : [text + '\n'];
       for (var i = 0; i < parts.length; i += 1) {
         if (!parts[i]) continue;
@@ -636,7 +680,7 @@
         cmd = aliases[cmd];
       }
       input.value = '';
-      println('$ ' + raw);
+      println('$ ' + raw, false, true);
       if (!raw) return;
 
       cmdHistory.push(raw);
@@ -698,7 +742,7 @@
           if (common.length > query.length) {
             input.value = common;
           } else {
-            println('$ ' + input.value);
+            println('$ ' + input.value, false, true);
             println(matches.join('  '));
           }
         }

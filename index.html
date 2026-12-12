@@ -72,16 +72,16 @@
         <span>bash: ~/twatosphere (type help)</span>
       </div>
       <div class="term-body" id="body">
-        <pre id="out" aria-live="polite" aria-atomic="false" aria-relevant="additions">$ whoami
+        <pre id="out" aria-live="polite" aria-atomic="false" aria-relevant="additions"><span class="cmd">$ whoami</span>
 twatosphere
 
-$ ls projects/
+<span class="cmd">$ ls projects/</span>
 twatos-tools/  hope-sphere/  project-03/
 
-$ cat winnings.txt
+<span class="cmd">$ cat winnings.txt</span>
 $0.00
 
-$ git log --oneline -1
+<span class="cmd">$ git log --oneline -1</span>
 a3f9c1e fix: make it lose more
 </pre>
         <form class="prompt" id="form" autocomplete="off">
@@ -89,6 +89,11 @@ a3f9c1e fix: make it lose more
           <span class="prompt-sigil" aria-hidden="true">$</span>
           <input id="cmd" name="cmd" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="type help…">
         </form>
+      </div>
+      <div class="term-foot">
+        <span><kbd>tab</kbd> complete</span>
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> history</span>
+        <span><kbd>help</kbd> commands</span>
       </div>
     </div>
   </section>
@@ -247,7 +252,10 @@ a3f9c1e fix: make it lose more
 </main>
 
 <footer>
-  <div class="wrap footer-inner">Twatosphere. Please don’t bet real money on anything here. Exit code 0.</div>
+  <div class="wrap footer-inner">
+    <span>Twatosphere. Please don’t bet real money on anything here. Exit code 0.</span>
+    <a href="#page-top">cd ~<span class="sr-only"> (back to top)</span></a>
+  </div>
 </footer>
 
 <script src="script.js"></script>

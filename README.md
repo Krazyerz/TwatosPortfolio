@@ -22,6 +22,16 @@ Only the formal plain "T" logo is used on the site. The informal version contain
 Newest first. Update this on every change.
 
 ### 2026-12-11
+- Visual refinement (no redesign; same palette, fonts, grid, terminal look and copy):
+  - Blueprint grid gets a heavier line every 4th cell. Lists and the page end get a small ruler of tick marks on the grid step.
+  - Header: the nav marks the section you are in (underline, `aria-current`).
+  - Hero: tighter, heavier headline; terminal now lines up with the top of the headline block instead of floating in the middle.
+  - Terminal: commands are bold and output is dim; the prompt is its own bar pinned to the bottom; a small footer lists the keys (`tab`, up/down, `help`, hidden on touch devices); thin scrollbar; on focus the hard shadow goes full strength.
+  - Buttons: hard offset shadow that collapses when you hover (same language as the terminal shadow).
+  - Projects and team: rows have inner padding, a quiet tint on hover and the gutter rule turns solid; avatars invert on hover; status tags carry a square (solid = live, dashed = wip); result column gets a hairline rule.
+  - Contact: two columns (heading and copy left, actions and socials right); socials are a directory-style listing. Collapses to one column under 860px.
+  - Footer: ruler ticks, and a `cd ~` link back to the top.
+  - Reduced motion: all new transitions are switched off.
 - Projects: replaced the gambling site with **Twatos Tools** (live, demo link) and made project 02 **hope-sphere** (wip, demo link, "hope loaded" bar). Both demos open in a new tab. The `source` link is gone for now.
 - Project rows: the last column is now a fixed width so the columns line up across all three rows.
 - Terminal: `ls` lists the new projects; new `tools` and `hope` commands print the demo links (clickable).
