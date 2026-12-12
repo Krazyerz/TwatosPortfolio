@@ -601,11 +601,11 @@
       'cat winnings.txt': '$0.00',
       'git log': LOG_ALL,
       'team':
-        'KrazyPaan    Chief Vibes Officer\n' +
-        'Cevvy        Head of Questionable Ideas\n' +
-        'RedbowD      VP of Deploying on Fridays\n' +
-        'Adam Potato  Random mfs\n' +
-        'Feiko        Mr Money',
+        'KrazyPaan    Krazy enough to recruit random mfs.\n' +
+        'Cevvy        Irrational Programmer\n' +
+        'RedbowD      Wild anime foxgirl\n' +
+        'Adam Potato  A human(?)\n' +
+        'Feiko        selfish? are you sell fish?',
       'socials':
         'youtube  https://www.youtube.com/@twatossphere\n' +
         'tiktok   https://www.tiktok.com/@twatosterminal',

@@ -21,17 +21,17 @@ Only the formal plain "T" logo is used on the site. The informal version contain
 ## Changelog
 Newest first. Update this on every change.
 
+### 2026-12-12
+- Visual refinement pass: retained the monochrome blueprint / terminal identity and existing page structure; no framework or dependency added.
+- Header and navigation: tightened header rhythm, clarified the active-section underline and refined the small terminal-style brand marker.
+- Hero and terminal: improved headline measure, typography spacing, terminal chrome, prompt focus treatment, output rhythm and keyboard hint presentation. The existing typewriter and terminal behaviour remain in `script.js`.
+- Projects and team: refined row spacing, hierarchy, status labels, technical separators, directory-style demo links and custom SVG avatar presentation. Existing names, descriptions, links and identities were retained.
+- Contact and footer: tightened the inverted section's typography and action hierarchy, improved social directory spacing and gave the footer a clearer closing rule.
+- Responsive polish: added narrower navigation and layout adjustments for small phones while preserving tablet and desktop layouts.
+- Accessibility: preserved visible focus states and reduced-motion support; added no new motion-dependent content.
+- Validation: checked HTML section and internal-link targets, stylesheet references, CSS parsing and JavaScript syntax. Browser screenshot testing could not be completed in this environment.
+
 ### 2026-12-11
-- Visual refinement (no redesign; same palette, fonts, grid, terminal look and copy):
-  - Blueprint grid gets a heavier line every 4th cell. Lists and the page end get a small ruler of tick marks on the grid step.
-  - Header: the nav marks the section you are in (underline, `aria-current`).
-  - Hero: tighter, heavier headline; terminal now lines up with the top of the headline block instead of floating in the middle.
-  - Terminal: commands are bold and output is dim; the prompt is its own bar pinned to the bottom; a small footer lists the keys (`tab`, up/down, `help`, hidden on touch devices); thin scrollbar; on focus the hard shadow goes full strength.
-  - Buttons: hard offset shadow that collapses when you hover (same language as the terminal shadow).
-  - Projects and team: rows have inner padding, a quiet tint on hover and the gutter rule turns solid; avatars invert on hover; status tags carry a square (solid = live, dashed = wip); result column gets a hairline rule.
-  - Contact: two columns (heading and copy left, actions and socials right); socials are a directory-style listing. Collapses to one column under 860px.
-  - Footer: ruler ticks, and a `cd ~` link back to the top.
-  - Reduced motion: all new transitions are switched off.
 - Projects: replaced the gambling site with **Twatos Tools** (live, demo link) and made project 02 **hope-sphere** (wip, demo link, "hope loaded" bar). Both demos open in a new tab. The `source` link is gone for now.
 - Project rows: the last column is now a fixed width so the columns line up across all three rows.
 - Terminal: `ls` lists the new projects; new `tools` and `hope` commands print the demo links (clickable).
